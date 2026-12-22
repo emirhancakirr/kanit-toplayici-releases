@@ -19,6 +19,19 @@ This extension is not on the Chrome Web Store; it is installed from a ready-made
 
 > **Note:** After installation, Chrome may show a "Disable developer mode extensions" warning bar. This is normal, does not affect how the extension works, and can be ignored.
 
+## Importing Test Cases from Excel
+
+Instead of typing cases one by one, you can paste them from Excel or Google Sheets:
+
+1. In Excel, select the rows (not whole columns) and copy them (Ctrl+C / ⌘+C).
+2. On the setup screen, click into any case name or expected-result field (or click **"📋 Excel'den yapıştır"**, which jumps to the empty card) and paste (Ctrl+V / ⌘+V).
+
+Columns: **Test case** (required) and **Beklenen sonuç** (expected result). If the first row holds these column names it is used as a header (other columns are ignored); without a header the order is name, expected result. Pasted cases are always added after your existing cases; nothing is replaced or deleted. Rows without a case name are skipped, and values longer than 150 characters (name) or 2000 characters (expected result) are shortened. If you don't have a sheet yet, click **"📋 Excel'den yapıştır"** and then **"⬇️ Örnek Excel şablonunu indir"**: it downloads a ready template (`kanit-toplayici-sablon.xlsx`, bundled with the extension, no internet needed) with the right column headers and two grey example rows to overwrite. Multi-line text pasted into an expected-result field (for example from Word or a single Excel cell) stays in that field. Every case is a card with an editable name and expected result. The expected result appears on the test screen and in the PDF.
+
+## Item Description (optional)
+
+Under **Madde No** on the setup screen there is an optional **"Madde açıklaması"** field (up to 2000 characters, line breaks are kept). If you fill it in, the text appears in a tinted box on the first page of the PDF, right after the Madde No / Ortam / Test eden / Tarih block. Leave it empty and nothing is printed.
+
 ## Taking a Screenshot
 
 First start the test in the panel. Then use either of these:
@@ -33,6 +46,14 @@ The shortcut does not open the panel. If you press it while the panel is closed,
 If the icon shows **!**, the screenshot could not be taken (for example on pages starting with `chrome://`). In that case, take the screenshot with your computer's screenshot tool and paste it into the panel (`Ctrl+V`, Mac: `Cmd+V`).
 
 To change the shortcut, or to assign it if it is not set, type `chrome://extensions/shortcuts` in the address bar.
+
+## Adding Evidence with the Keyboard
+
+While the panel is focused (including while typing in the note field), press `Ctrl+Enter` (Mac: `Cmd+Enter`) to do the same as the "➕ Kanıt Ekle" button. It does nothing when the draft is empty or when the cursor is in the general case comment field. After adding, the cursor stays in the note field so you can continue. The shortcut works only while the panel has focus, not while you are clicking in the tested page.
+
+## Exporting
+
+**📤 Dışa Aktar** opens a dialog. Choose the scope (all cases, or only the cases marked Fail) and the format: **📄 PDF** creates the formatted report, **⬇️ Markdown** downloads a ZIP named like the PDF with `rapor.md` and an `images/` folder (screenshots as `TC01-1.png`, referenced from the Markdown by relative path). Extract the ZIP before opening `rapor.md` so the images show. A failed-only report keeps the full totals, says so in a note, keeps the original case numbers and adds `_FAIL` to the file name. Everything is created on your computer; nothing is uploaded.
 
 ## Your Data
 
